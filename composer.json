@@ -18,7 +18,25 @@
   "require": {
     "getkirby/composer-installer": "^1.2"
   },
+  "require-dev": {
+    "getkirby/cms": "^6.0",
+    "phpunit/phpunit": "^12.0"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Devmount\\KirbyUpdater\\": "tests/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "getkirby/composer-installer": true
+    }
+  },
   "extra": {
-    "installer-name": "kirby-updater"
+    "installer-name": "kirby-updater",
+    "kirby-cms-path": false
+  },
+  "scripts": {
+    "test": "phpunit"
   }
 }

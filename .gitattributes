@@ -9,3 +9,5 @@
 /pnpm-workspace.yaml export-ignore
 /src/index.js export-ignore
 /src/components export-ignore
+/tests export-ignore
+/phpunit.xml.dist export-ignore

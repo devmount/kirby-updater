@@ -501,10 +501,9 @@ class Updater
 			return $this->data;
 		}
 
-		$response = Remote::get(static::DATA_URL, ['timeout' => 10]);
-		$data     = $response->code() === 200 ? $response->json() : null;
+		$data = $this->json(static::DATA_URL);
 
-		if (is_array($data) === false) {
+		if ($data === null) {
 			throw new Exception(message: 'Could not load the update data from getkirby.com');
 		}
 
@@ -517,8 +516,7 @@ class Updater
 	 */
 	protected function latestPatch(string $version): string|null
 	{
-		$response = Remote::get(static::RELEASES_URL, ['timeout' => 10]);
-		$versions = $response->code() === 200 ? $response->json()['versions'] ?? null : null;
+		$versions = $this->json(static::RELEASES_URL)['versions'] ?? null;
 
 		if (is_array($versions) === false) {
 			throw new Exception(message: 'Could not load the release list from getkirby.com');
@@ -528,6 +526,17 @@ class Updater
 		usort($patches, 'version_compare');
 
 		return end($patches) ?: null;
+	}
+
+	/**
+	 * Requested JSON data, `null` if the request failed or returned no valid JSON
+	 */
+	protected function json(string $url): array|null
+	{
+		$response = Remote::get($url, ['timeout' => 10]);
+		$data     = $response->code() === 200 ? $response->json() : null;
+
+		return is_array($data) === true ? $data : null;
 	}
 
 	protected function versionOf(string $dir): string|null

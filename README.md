@@ -80,6 +80,13 @@ pnpm build   # Production build to index.js and index.css
 
 Commit the built `index.js` and `index.css` with your changes.
 
+The unit tests use PHPUnit and run against a Kirby installed with Composer, so they work without a test site:
+
+```bash
+composer install # Get Kirby and PHPUnit
+composer test    # Run the unit tests
+```
+
 ## License
 
 This plugin is licensed under the [MIT License](LICENSE).

@@ -46,7 +46,7 @@ Enhancement suggestions are also tracked as [GitHub issues](https://github.com/d
 
 To set up a local development environment, follow the steps [in the README](../README.md#development). Make sure your pull request follows the [general guidelines](#general-guidelines) above and fill in [the required template](PULL_REQUEST_TEMPLATE.md). Every pull request must reference the issue it was discussed in. Please do not include issue numbers in the PR title, but add it in the PR body via "Closes #1234".
 
-All code must pass the build workflow automatically running when pushing to a PR. It fails if the committed `index.js` and `index.css` don't match a fresh build, so always run `pnpm build` and commit the result before pushing to this repo.
+All code must pass the build and test workflows automatically running when pushing to a PR. The build fails if the committed `index.js` and `index.css` don't match a fresh build, so always run `pnpm build` and commit the result, and run `composer test` before pushing to this repo. All tests must pass to protect against regressions.
 
 Since the plugin replaces the Kirby core, test every change to the update, restore or delete logic manually in a Kirby 6 test site and describe it in the QA log of your pull request.
 
