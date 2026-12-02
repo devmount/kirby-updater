@@ -68,7 +68,9 @@ return [
 
 ## Development
 
-The Panel view is built with [kirbyup](https://github.com/johannschopplich/kirbyup), so it works without Kirby's Vue template compiler:
+Contributions are welcome, please read the [contribution guidelines](.github/CONTRIBUTING.md) first.
+
+To work on the plugin, clone this repository into `site/plugins/kirby-updater` of a Kirby 6 test site with a manually installed Kirby. The Panel view is built with [kirbyup](https://github.com/johannschopplich/kirbyup), so it works without Kirby's Vue template compiler. You need Node.js (current LTS) and pnpm:
 
 ```bash
 pnpm install # Get all dependencies
