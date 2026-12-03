@@ -81,17 +81,23 @@ class TestCase extends BaseTestCase
 }
 
 /**
- * Updater with fixture data instead of remote requests
- * and a switchable Composer install check
+ * Updater with fixture data instead of remote requests, a switchable
+ * Composer install check and request preparation without side effects
  */
 class TestUpdater extends Updater
 {
 	public array $fixtures = [];
 	public bool $composer  = false;
+	public bool $prepared  = false;
 
 	protected function json(string $url): array|null
 	{
 		return $this->fixtures[$url] ?? null;
+	}
+
+	protected function prepareRequest(): void
+	{
+		$this->prepared = true;
 	}
 
 	protected function isComposerInstall(): bool
