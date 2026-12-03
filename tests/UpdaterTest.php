@@ -168,6 +168,27 @@ class UpdaterTest extends TestCase
 		$this->assertSame([], $this->updater()->backups());
 	}
 
+	public function testDelete(): void
+	{
+		$this->createBackup('backup-20261202120000-6.0.1', '6.0.1');
+		$updater = $this->updater();
+
+		$this->assertSame(
+			['backup' => 'backup-20261202120000-6.0.1', 'version' => '6.0.1'],
+			$updater->delete('backup-20261202120000-6.0.1')
+		);
+		$this->assertDirectoryDoesNotExist($this->tmp . '/site/kirby-updater/backup-20261202120000-6.0.1');
+		$this->assertTrue($updater->prepared);
+	}
+
+	public function testDeleteFailsForUnknownBackup(): void
+	{
+		$this->expectException(Exception::class);
+		$this->expectExceptionMessage('There is no backup backup-20261202120000-6.0.1');
+
+		$this->updater()->delete('backup-20261202120000-6.0.1');
+	}
+
 	public function testMajorAndMinor(): void
 	{
 		$updater = $this->updater();

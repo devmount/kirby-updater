@@ -287,7 +287,11 @@ class Updater
 			}
 
 			if (rename($path, $root) === false) {
-				rename($trash, $root);
+				// Put the current folder back, the admin has to do it manually if that fails too
+				if (rename($trash, $root) === false) {
+					throw new Exception(message: 'Could not move the backup in place and the current kirby folder could not be restored. Please move ' . $trash . ' to ' . $root . ' manually.');
+				}
+
 				throw new Exception(message: 'Could not move the backup in place');
 			}
 
@@ -308,6 +312,7 @@ class Updater
 	 */
 	public function delete(string $name): array
 	{
+		$this->prepareRequest();
 		$this->acquireLock();
 
 		try {
